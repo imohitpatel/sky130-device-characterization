@@ -1,0 +1,33 @@
+SKY130 nominal geometry
+.option scale=1u reltol=1e-5
+.param sky130_fd_pr__nfet_01v8__toxe_slope=0
+.param sky130_fd_pr__nfet_01v8__voff_slope=0
+.param sky130_fd_pr__nfet_01v8__vth0_slope=0
+.param sky130_fd_pr__nfet_01v8__vth0_slope1=0
+.include ../models/ff.spice
+.param sky130_fd_pr__pfet_01v8_hvt__nfactor_slope=0
+.param sky130_fd_pr__pfet_01v8_hvt__toxe_slope=0
+.param sky130_fd_pr__pfet_01v8_hvt__voff_slope=0
+.param sky130_fd_pr__pfet_01v8_hvt__vth0_slope=0
+.include ../models/pff.spice
+Vg g 0 0.8993675896
+Vd d 0 1.8
+Xtest d g 0 0 sky130_fd_pr__nfet_01v8 W=10 L=1
+Vdd vdd 0 1.8
+Vin a 0 pulse(0 1.8 1n 100p 100p 2n 5n)
+Xn y a 0 0 sky130_fd_pr__nfet_01v8 W=.65 L=.15
+Xp y a vdd vdd sky130_fd_pr__pfet_01v8_hvt W=1 L=.15
+Cload y 0 20f
+.temp 25
+.control
+set wr_singlescale
+set numdgt=12
+dc temp -20 100 1
+wrdata ff_thermal.dat i(Vd)
+dc Vin 0 1.8 .001
+wrdata ff_vtc.dat v(y)
+tran 1p 5n
+wrdata ff_wave.dat v(a) v(y)
+quit
+.endc
+.end

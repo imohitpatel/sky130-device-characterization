@@ -1,0 +1,8 @@
+output_25 at 25 C
+Vg g 0 0
+Vd d 0 1.8
+M1 d g 0 0 nch W=10u L=1u
+.model nch NMOS(level=1 vto=.5 kp=100u lambda=.04 tnom=25)
+.temp 25
+.dc Vd 0 1.8 .005 Vg .9 1.5 .3
+.end

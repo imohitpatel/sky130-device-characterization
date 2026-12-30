@@ -1,0 +1,28 @@
+Direct temperature sweep
+.model junction D(Is=1e-12 N=1.5 Rs=4 Eg=1.11 Xti=3 Tnom=25)
+.model nch NMOS(level=1 vto=.5 kp=100u lambda=.04 tnom=25)
+I0 0 a0 10u
+D0 a0 0 junction
+I1 0 a1 100u
+D1 a1 0 junction
+I2 0 a2 1m
+D2 a2 0 junction
+Vg0 g0 0 0.8743675895999999
+Vd0 d0 0 1.8
+M0 d0 g0 0 0 nch W=10u L=1u
+Vg1 g1 0 0.8993675896
+Vd1 d1 0 1.8
+M1 d1 g1 0 0 nch W=10u L=1u
+Vg2 g2 0 0.9243675896
+Vd2 d2 0 1.8
+M2 d2 g2 0 0 nch W=10u L=1u
+.options reltol=1e-8 abstol=1e-15 vntol=1e-10
+.dc temp -20 100 1
+.control
+set numdgt=14
+set wr_singlescale
+run
+wrdata test.dat v(a0) v(a1) v(a2) i(Vd0) i(Vd1) i(Vd2)
+quit
+.endc
+.end

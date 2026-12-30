@@ -1,0 +1,6 @@
+.tools/
+.venv/
+__pycache__/
+*.zip
+audit/tmp*/
+*.log

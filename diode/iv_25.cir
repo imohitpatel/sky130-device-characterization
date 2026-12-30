@@ -1,0 +1,7 @@
+iv_25 at 25 C
+V1 a 0 0
+D1 a 0 junction
+.model junction D(Is=1e-12 N=1.5 Rs=4 Eg=1.11 Xti=3 Tnom=25)
+.temp 25
+.dc V1 0 1 .0005
+.end

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mohit Patel">
+  <title>Semiconductor Studies | Mohit Patel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- header section -->
+  <header>
+    <b>Mohit Patel</b>
+    <nav><a href="#diode">Diode</a> <a href="#inverter">CMOS</a> <a href="device-study.pdf">Full report ↗</a></nav>
+  </header>
+
+  <main>
+    <!-- project notebook -->
+    <section>
+      <small>JEC JABALPUR / 30 DEC 2026</small>
+      <h1>What I missed in the first sweep</h1>
+      <p>My first four temperature readings looked promising. When I checked the temperatures in between, I found the points I had missed. These notes follow the changes from the first run to the revised simulations.</p>
+      <a href="HISTORY.md">Revision notebook</a>
+      <a href="device-study.pdf">Revised report</a>
+      <a href="README.md">Methods and limits</a>
+    </section>
+    <div id="studies"></div>
+    <section>
+      <h2>Try the original bias sweep</h2>
+      <p>Move the slider to compare the four original Level 1 readings. The starting point is the interpolated crossover. The revised report checks all 121 temperatures.</p>
+      <div class="row">
+        <img src="mos/crossover.png" alt="Current change relative to room temperature">
+        <div class="detail_box">
+          <label for="gate">Gate voltage <b id="voltage"></b></label>
+          <input id="gate" type="range" min="0" max="176" value="75">
+          <div id="values" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Mohit Patel · AI-assisted simulation study · <a href="README.md">Methods and sources</a></footer>
+  <script src="notes.js"></script>
+  <script src="bias.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+

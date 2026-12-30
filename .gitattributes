@@ -1,0 +1,4 @@
+models/* -text
+sky/* -text
+*.png binary
+*.pdf binary

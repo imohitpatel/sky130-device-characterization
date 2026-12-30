@@ -1,0 +1,16 @@
+Generic inverter, separate from SKY130
+Vdd vdd 0 1.8
+Vin a 0 pulse(0 1.8 1n 100p 100p 2n 5n)
+Mp y a vdd vdd pm W=1u L=.15u
+Mn y a 0 0 nm W=.65u L=.15u
+.model pm pmos(level=1 vto=-.55 kp=45u)
+.model nm nmos(level=1 vto=.5 kp=100u)
+Cload y 0 20f
+.tran 1p 5n
+.control
+set wr_singlescale
+run
+wrdata wave.dat v(a) v(y)
+quit
+.endc
+.end
